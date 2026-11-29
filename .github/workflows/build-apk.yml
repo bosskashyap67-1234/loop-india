@@ -4,8 +4,10 @@ name: LOOP INDIA APK Build
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -21,22 +23,28 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Check project files
+      - name: Locate Android project
         run: |
-          echo "Repository files:"
-          ls -la
-          echo "Gradle files:"
-          find . -maxdepth 4 \( -name "settings.gradle" -o -name "settings.gradle.kts" -o -name "build.gradle" -o -name "build.gradle.kts" -o -name "gradlew" \) -print
+          echo "Project structure:"
+          find . -maxdepth 4 -type f | sort | head -300
+          echo "Gradle configuration:"
+          find . -name "settings.gradle" -o -name "settings.gradle.kts" -o -name "build.gradle" -o -name "build.gradle.kts"
 
-      - name: Build APK
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Android APK
         run: |
           if [ -f gradlew ]; then
             chmod +x gradlew
-            ./gradlew assembleDebug
-          elif [ -f build.gradle ] || [ -f build.gradle.kts ]; then
-            gradle assembleDebug
+            ./gradlew assembleDebug --stacktrace
+          elif [ -f gradlew.bat ]; then
+            echo "Windows wrapper found; Linux wrapper missing."
+            exit 1
+          elif [ -f settings.gradle ] || [ -f settings.gradle.kts ]; then
+            gradle assembleDebug --stacktrace
           else
-            echo "ERROR: Gradle project not found in repository root."
+            echo "ERROR: Android Gradle project not found at repository root."
             exit 1
           fi
 
