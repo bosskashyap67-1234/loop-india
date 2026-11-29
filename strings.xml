@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">LOOP INDIA</string>
+    <string name="tagline_primary">Create. Watch. Earn.</string>
+    <string name="tagline_secondary">India Ka Apna Video World. \uD83C\uDDEE\uD83C\uDDF3</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_upload">Upload</string>
+    <string name="nav_rewards">Rewards</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_loop_logo">LOOP INDIA logo</string>
+    <string name="cd_hero_banner">LOOP INDIA creator hero banner</string>
+    <string name="cd_rewards_banner">LOOP INDIA rewards illustration</string>
+    <string name="cd_creator_studio">LOOP INDIA creator studio illustration</string>
+    <string name="cd_like_video">Like video</string>
+    <string name="cd_comment_video">Comments</string>
+    <string name="cd_share_video">Share video</string>
+    <string name="cd_save_video">Save video</string>
+    <string name="cd_report_video">Report video</string>
+    <string name="cd_mute_audio">Toggle audio</string>
+    <string name="cd_quality_select">Video quality</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_back">Navigate back</string>
+</resources>
